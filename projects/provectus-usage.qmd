@@ -1,0 +1,160 @@
+---
+title: "Power Platform Usage Analytics"
+subtitle: "Putting numbers behind a vendor-built Power BI and Power Apps estate — read-only, repeatable, and handed off cleanly"
+page-layout: full
+toc: true
+toc-location: left
+toc-title: "Project Details"
+toc-depth: 2
+---
+
+::: {.project-hero}
+::: {.project-hero-content}
+
+# Power Platform Usage Analytics {.project-hero-title}
+
+**Role:** Lead Developer & Analyst
+· **Organization:** Select Water Solutions
+· **Status:** Delivered (handoff documented)
+
+::: {.project-hero-tags}
+`Python` `Power BI REST API` `Microsoft Graph` `Power Platform` `Dataverse` `dbt`
+:::
+
+:::
+:::
+
+
+## The Problem {.project-section-heading}
+
+A third-party vendor had built a set of Power BI reports and Power Apps for
+one of the company's business units, and leadership needed to know whether
+anyone was actually using them. The catch: the Power BI activity log only
+retains roughly 30 days of history, Power Apps usage lives in a different
+system entirely, and the vendor's own status deck made adoption claims
+that nobody had verified against data.
+
+
+## The Solution {.project-section-heading}
+
+### A read-only usage report
+
+Built a Python tool that pulls usage from the Power BI activity log,
+Microsoft Graph sign-in data, and the Power Platform production
+environment, then produces an on-demand HTML report and a CSV of
+per-asset usage — views, distinct groups, and sign-ins. It is strictly
+read-only against every external system, and only the production
+environment is queried, so test data in the dev and UAT environments
+never pollutes the numbers.
+
+### Breaking the 30-day ceiling
+
+Because the Power BI API forgets anything older than about a month, the
+tool persists each day's activity as a daily file to a shared, backed-up
+location instead of one laptop's disk. The first run captured 28 days of
+history, and each rerun extends it — so trend questions can be answered
+beyond the API's own window. A parallel design routes the same capture
+through the platform's standard Postgres load tables and dbt models for a
+fully scheduled version.
+
+```{mermaid}
+%%| fig-width: 7
+flowchart LR
+    A[Power BI<br>Activity Log] --> D[Daily Capture<br>Files]
+    B[Graph<br>Sign-ins] --> E[Usage Report<br>HTML + CSV]
+    C[Power Apps<br>Prod Environment] --> E
+    D --> E
+```
+
+### Verifying claims, flagging risk
+
+The work was planned as a tracked set of tasks, including checking the
+vendor deck's claims against the captured data and surfacing operational
+risks to leadership — an expiring credential, a departed asset owner, and
+reliance on a single service account.
+
+### A handoff that doesn't depend on me
+
+Documented what a new owner needs and deliberately keeps out of source
+control: credentials via a secure channel, the location of the history
+files, the access still to be confirmed, and the cadence needed to avoid
+gaps in history.
+
+
+## Results & Impact {.project-section-heading}
+
+::: {.impact-grid}
+
+::: {.impact-card}
+### 28 Days {.impact-number}
+Of Power BI history preserved beyond the API window
+:::
+
+::: {.impact-card}
+### 3 Envs {.impact-number}
+Mapped; only production queried for usage
+:::
+
+::: {.impact-card}
+### Read-Only {.impact-number}
+No writes to any external system
+:::
+
+::: {.impact-card}
+### Handoff {.impact-number}
+Documented so a new owner can rerun it
+:::
+
+:::
+
+### What Changed for the Business
+
+- **Evidence instead of anecdotes** — usage of vendor-built assets can
+  be quantified, not assumed
+- **History that outlives the API** — trend analysis no longer depends on
+  catching the 30-day window
+- **Risks surfaced early** — credential expiry and single-owner
+  dependencies were put in front of leadership with dates
+
+
+## Technical Stack {.project-section-heading}
+
+| Component | Technology | Purpose |
+|:----------|:-----------|:--------|
+| Collection | Python, MSAL device sign-in | Power BI activity log, Graph, Power Platform queries |
+| Storage | Daily JSONL files, Postgres load tables | Long-term usage history |
+| Modeling | dbt-style SQL models | Platform-standard path for scheduled capture |
+| Output | HTML report, CSV | On-demand usage views by asset and group |
+
+
+## Key Skills Demonstrated {.project-section-heading}
+
+::: {.skills-grid}
+
+::: {.skill-category}
+#### API Integration
+Combined three Microsoft APIs into one coherent usage picture
+:::
+
+::: {.skill-category}
+#### Safe-by-Design Tooling
+Read-only by construction, production-only scope, secrets kept out of git
+:::
+
+::: {.skill-category}
+#### Data Retention Thinking
+Worked around a 30-day source limit by capturing history on a schedule
+:::
+
+::: {.skill-category}
+#### Handoff & Documentation
+Wrote down exactly what a successor needs, and what must stay out of source control
+:::
+
+:::
+
+
+::: {.project-nav}
+[← Back to All Projects](../projects.qmd){.btn-secondary}
+[← Prev: Infrastructure Dashboard on EVA](infrastructure-dashboard-eva.qmd){.btn-secondary}
+:::

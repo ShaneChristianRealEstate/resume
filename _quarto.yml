@@ -98,6 +98,10 @@ website:
             href: projects/labor-cost-per-barrel.qmd
           - text: "Power BI HTML Dashboard Design System"
             href: projects/dashboard-design-system.qmd
+          - text: "Infrastructure Dashboard on EVA"
+            href: projects/infrastructure-dashboard-eva.qmd
+          - text: "Power Platform Usage Analytics"
+            href: projects/provectus-usage.qmd
           - text: "---"
           - text: "Other Experience"
           - text: "Medicare Fraud Analytics"

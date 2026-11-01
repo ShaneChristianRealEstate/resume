@@ -76,6 +76,19 @@ defects (error-detail leakage on the deep health check, an unbounded
 auth cache) fixed rather than copied forward — so the next app starts
 from the settled shape instead of a copy of whichever app is nearest.
 
+### Cost review and operational runbooks
+
+In October 2026 I ran a 30-day CloudWatch review of the fleet — about
+1,550 requests, 1–2% average CPU, zero 5xx errors — and used it to cut
+cost without touching production behavior: UAT services moved to Fargate
+Spot, and two over-provisioned apps were right-sized to half their CPU and
+memory, saving roughly $190/month at list prices. Every database
+connection is now labeled per app and environment so load is attributable.
+I also produced Dev-to-Ops runbooks and draft schema documentation for the
+six production dashboards, so operations can support them without me, and
+added a request-report-access page that files a labeled access ticket for
+multiple reports at once.
+
 ### A data-logic migration plan
 
 I led an audit of business logic living in application code (joins,

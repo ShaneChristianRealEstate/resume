@@ -1,0 +1,159 @@
+---
+title: "Infrastructure Dashboard on EVA"
+subtitle: "Porting a 239-measure Power BI report to a tested, warehouse-backed web app — and documenting exactly what the source data can't yet support"
+page-layout: full
+toc: true
+toc-location: left
+toc-title: "Project Details"
+toc-depth: 2
+---
+
+::: {.project-hero}
+::: {.project-hero-content}
+
+# Infrastructure Dashboard on EVA {.project-hero-title}
+
+**Role:** Lead Developer & Analyst
+· **Organization:** Select Water Solutions
+· **Status:** Built and wired into the deploy pipeline
+
+::: {.project-hero-tags}
+`FastAPI` `Jinja2` `PostgreSQL` `DAX` `pytest` `CloudFormation`
+:::
+
+:::
+:::
+
+
+## The Problem {.project-section-heading}
+
+The company's cross-business-unit infrastructure report — financials,
+volumes, utilization, and extracts for Disposal, Solids, Pipelines, and
+Treatment — lived only as a large Power BI model. It was hard to test,
+hard to version, and impossible to reuse on the platform's other web
+apps. The goal was a faithful port to the EVA platform, not a redesign.
+
+
+## The Solution {.project-section-heading}
+
+### Reading the source before touching it
+
+Exported the full Power BI project and extracted all 239 DAX measures and
+the visual inventory with purpose-built scripts. The analysis showed the
+report is not 24 independent pages but one business-unit-parameterized
+template repeated four times, which cut the real scope to about 19 pages
+and let the four units share one query pattern.
+
+### Building one business unit at a time
+
+Treatment went first as the reference — all five page types (KPIs,
+volumes, financials, utilization, extracts) built and verified against
+live data. Pipelines, Solids, and Disposal followed in a single day on the
+same pattern, plus a consolidated cross-unit KPI roll-up. Each page ships
+with offline tests; the suite reached 323 cases.
+
+```{mermaid}
+%%| fig-width: 7
+flowchart LR
+    A[Power BI Export<br>239 measures] --> B[Design Spec<br>4 BU x 5 page types]
+    B --> C[Reference BU<br>Treatment]
+    C --> D[Pipelines · Solids<br>Disposal]
+    D --> E[Consolidated KPIs]
+```
+
+### An honest blocker list
+
+A data-source audit traced every table the report reads: 43 of 45 were
+already on the governed warehouse path. For the two that weren't — storage
+capacity data that was never loaded, and a map visual the platform has no
+component for — I wrote a blockers document naming the root cause, the
+affected visuals, and the decision each one needs, so the gap is a
+tracked item instead of a surprise. Documented simplifications are
+called out as such rather than silently shipped.
+
+### Wired into the platform
+
+Renamed and registered the app in the deploy pipeline and shared landing
+pages, with its own CloudFormation stack, health checks, and Entra-backed
+sign-in like every other EVA app.
+
+
+## Results & Impact {.project-section-heading}
+
+::: {.impact-grid}
+
+::: {.impact-card}
+### 239 {.impact-number}
+DAX measures extracted and traced
+:::
+
+::: {.impact-card}
+### 4 BUs {.impact-number}
+Every real page type built for each
+:::
+
+::: {.impact-card}
+### 323 {.impact-number}
+Offline pytest cases
+:::
+
+::: {.impact-card}
+### 43 / 45 {.impact-number}
+Source tables already on the warehouse path
+:::
+
+:::
+
+### What Changed for the Business
+
+- **A testable, versioned report** — changes can be reviewed and verified
+  instead of edited in a binary file
+- **One pattern for four units** — adding or changing a business unit
+  touches one query shape, not four copies
+- **Known gaps with owners** — missing source data is documented with a
+  clear decision path
+
+
+## Technical Stack {.project-section-heading}
+
+| Component | Technology | Purpose |
+|:----------|:-----------|:--------|
+| Backend | FastAPI, Jinja2 | Page routes and server-rendered reports |
+| Data Source | PostgreSQL warehouse schema | Governed source tables |
+| Source Analysis | Python extraction scripts | DAX measure and visual inventory from the Power BI export |
+| Testing | pytest | Offline per-page query and rendering tests |
+| Deployment | CloudFormation, ECS Fargate, GitLab CI | Independent per-app stack and release |
+
+
+## Key Skills Demonstrated {.project-section-heading}
+
+::: {.skills-grid}
+
+::: {.skill-category}
+#### BI Migration
+Translated DAX measures and report structure into SQL and server-rendered pages
+:::
+
+::: {.skill-category}
+#### Scope Reduction by Analysis
+Found the pattern behind 24 pages and built it once
+:::
+
+::: {.skill-category}
+#### Data Source Auditing
+Traced every table to the warehouse and documented the exceptions
+:::
+
+::: {.skill-category}
+#### Test-Driven Delivery
+Offline test coverage built alongside every page
+:::
+
+:::
+
+
+::: {.project-nav}
+[← Back to All Projects](../projects.qmd){.btn-secondary}
+[← Prev: Dashboard Design System](dashboard-design-system.qmd){.btn-secondary}
+[Next: Power Platform Usage Analytics →](provectus-usage.qmd){.btn-primary}
+:::

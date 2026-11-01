@@ -55,6 +55,13 @@ including RIF, Divestiture, Reorganization, and No-Show categories that
 had been silently miscounted or hidden. Rebuilt the classification logic
 to expose and correctly total all seven.
 
+### Moved the aggregation into dbt
+
+In October 2026 the report stopped aggregating turnover in application
+code and now reads dbt-built turnover aggregates, with the detail pop-up
+fetching per cell on demand — governed logic in one place, and a lighter
+page.
+
 ### Catching a statistical artifact before it misled anyone
 
 While validating results for a business unit that was being wound down, I

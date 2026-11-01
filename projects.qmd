@@ -404,6 +404,53 @@ checklist instead of a blank measure.
 :::
 
 
+<!-- ===== PROJECT 18: INFRASTRUCTURE DASHBOARD ON EVA ===== -->
+::: {.project-card}
+
+### Infrastructure Dashboard on EVA {.project-name}
+
+::: {.project-tags}
+`FastAPI` `PostgreSQL` `DAX` `pytest` `CloudFormation`
+:::
+
+Ported a 239-measure Power BI infrastructure report into a tested,
+warehouse-backed web app. Analysis showed 24 report pages were really one
+business-unit template repeated four times, so Treatment was built as the
+reference and Pipelines, Solids, and Disposal followed on the same pattern.
+Documented the two source-data gaps as tracked blockers.
+
+::: {.project-impact}
+**Impact:** 4 business units, all page types · 323 offline tests · 43 of 45 source tables already governed
+:::
+
+[View Details →](projects/infrastructure-dashboard-eva.qmd){.project-link}
+
+:::
+
+
+<!-- ===== PROJECT 19: POWER PLATFORM USAGE ANALYTICS ===== -->
+::: {.project-card}
+
+### Power Platform Usage Analytics {.project-name}
+
+::: {.project-tags}
+`Python` `Power BI REST API` `Microsoft Graph` `Power Platform` `dbt`
+:::
+
+Built a read-only tool that quantifies real usage of vendor-built Power BI
+reports and Power Apps, combining the activity log, Graph sign-ins, and the
+production Power Platform environment. Preserved history past the API's
+30-day limit and documented a clean handoff for the next owner.
+
+::: {.project-impact}
+**Impact:** 28 days of history preserved · Production-only, read-only by design · Documented handoff
+:::
+
+[View Details →](projects/provectus-usage.qmd){.project-link}
+
+:::
+
+
 :::
 
 

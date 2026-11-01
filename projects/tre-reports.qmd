@@ -56,6 +56,15 @@ overriding their background and stacking order, letting scrolling content
 show through. Traced the CSS specificity conflict and fixed the rendering
 across every affected report.
 
+### Business-unit selector
+
+Extended the P&L, Forecast, Vintage, and Accuracy reports with a Business
+Unit selector (Treatment or Disposal), driven by a single registry of unit
+labels, source tables, and allowed geographic groupings. Disposal reads its
+own load tables and is limited to region-level grouping, because the
+deeper hierarchy exists only in a Treatment-only source — a constraint the
+UI respects rather than hides.
+
 ### Capping a real data anomaly
 
 A gross-margin percentage figure occasionally rendered as an absurd

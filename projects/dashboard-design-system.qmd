@@ -136,4 +136,5 @@ Wrote specs and checklists other developers can follow without me
 ::: {.project-nav}
 [← Back to All Projects](../projects.qmd){.btn-secondary}
 [← Prev: Labor Cost Per Barrel](labor-cost-per-barrel.qmd){.btn-secondary}
+[Next: Infrastructure Dashboard on EVA →](infrastructure-dashboard-eva.qmd){.btn-primary}
 :::
