@@ -61,6 +61,14 @@ flowchart LR
     D --> E[Consolidated KPIs]
 ```
 
+### Hardening the Disposal pages
+
+After launch, I made the Disposal volume and utilization pages faster and
+more accurate. Ticket and daily rows now roll up in SQL, not in Python.
+Rolling windows end at yesterday, so incomplete days do not skew results.
+Sites with no region now map to their real region. A verification script
+checks the pages against the source tables.
+
 ### An honest blocker list
 
 A data-source audit traced every table the report reads: 43 of 45 were

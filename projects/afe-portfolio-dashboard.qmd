@@ -192,6 +192,17 @@ during interviews. The visual contains proprietary financial data.
 :::
 
 
+## Web App Version on EVA {.project-section-heading}
+
+The dashboard also runs as a FastAPI app on the EVA platform, beside the
+Power BI visual. Recent changes there respond to user requests:
+
+- **Keyword search** — users search AFE names, and the AFE number dropdown
+  narrows to the matches, with descriptions
+- **Region filter** — leaders can now scope the portfolio by region
+- **Theme that persists** — dark or light mode now survives filter reloads
+
+
 ## Results & Impact {.project-section-heading}
 
 ::: {.impact-grid}

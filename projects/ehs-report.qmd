@@ -67,6 +67,13 @@ flowchart LR
     D --> F[Filter dropdowns<br>scoped too]
 ```
 
+### Fixing incident counts that read zero
+
+The Incidents view showed zero for Medical Only and Restricted Duty cases.
+The cause was missing flags in the warehouse model. I derived the flags,
+confirmed they were live in the warehouse, and updated the schema runbook
+to match.
+
 ### Shared access-request and feedback pages
 
 Every dashboard on the platform used to show a bare, confusing error page
